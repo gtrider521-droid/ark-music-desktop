@@ -1,0 +1,107 @@
+# Electron Builder Configuration
+appId: com.arkmusic.desktop
+productName: Ark Music
+copyright: Copyright © 2024 Ark Music
+
+# Directories
+directories:
+  output: dist
+  buildResources: assets
+
+# Files to include
+files:
+  - main.js
+  - preload.js
+  - assets/**/*
+
+# Auto-update via GitHub Releases
+publish:
+  provider: github
+  owner: gtrider521-droid
+  repo: ark-music-desktop
+  releaseType: release
+
+# Windows Configuration
+win:
+  target:
+    - target: nsis
+      arch: [x64, ia32]
+    - target: portable
+      arch: [x64]
+  icon: assets/icon.ico
+  publisherName: Ark Music
+  # Uncomment when you have a certificate:
+  # certificateFile: path/to/certificate.pfx
+  # certificatePassword: YOUR_PASSWORD
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  installerHeaderIcon: assets/icon.ico
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Ark Music
+
+# macOS Configuration  
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+    - target: zip
+      arch: [x64, arm64]
+  icon: assets/icon.icns
+  category: public.app-category.music
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: entitlements.mac.plist
+  entitlementsInherit: entitlements.mac.plist
+  # Uncomment when you have Apple Developer credentials:
+  # identity: "Developer ID Application: Your Name (TEAM_ID)"
+  # notarize:
+  #   teamId: YOUR_TEAM_ID
+
+dmg:
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+  window:
+    width: 540
+    height: 380
+
+# Linux Configuration
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+    - target: rpm
+      arch: [x64]
+  icon: assets/icons
+  category: Audio
+  maintainer: support@arkmusic.app
+  vendor: Ark Music
+  synopsis: AI Music Platform
+  description: The Ultimate AI Music Platform - Stem separation, voice replacement, and more.
+
+# AppImage specific
+appImage:
+  artifactName: ${productName}-${version}-${arch}.AppImage
+
+# Deb specific  
+deb:
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1

@@ -1,0 +1,29 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="512" height="512" rx="100" fill="url(#bg)"/>
+  
+  <!-- Music Note Symbol -->
+  <g fill="white">
+    <!-- Note head 1 -->
+    <ellipse cx="180" cy="340" rx="50" ry="40" transform="rotate(-20 180 340)"/>
+    <!-- Note head 2 -->
+    <ellipse cx="320" cy="300" rx="50" ry="40" transform="rotate(-20 320 300)"/>
+    <!-- Stems -->
+    <rect x="220" y="140" width="12" height="210"/>
+    <rect x="360" y="100" width="12" height="210"/>
+    <!-- Beam -->
+    <polygon points="220,140 372,100 372,130 220,170"/>
+  </g>
+  
+  <!-- AI Sparkle -->
+  <g fill="white" opacity="0.9">
+    <polygon points="420,80 430,100 450,90 430,100 440,120 430,100 410,110 430,100" />
+  </g>
+</svg>
