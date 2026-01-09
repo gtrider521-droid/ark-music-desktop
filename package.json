@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "description": "Ark AI Music Platform - Desktop Application",
   "main": "main.js",
-  "author": "Ark Music",
+  "author": {
+    "name": "Ark Music",
+    "email": "support@arkmusic.app"
+  },
   "license": "MIT",
   "homepage": "https://ark-app.preview.emergentagent.com",
   "repository": {
